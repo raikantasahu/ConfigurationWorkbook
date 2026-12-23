@@ -84,7 +84,9 @@ You can also set the `INNOVATOR_*` variables in the environment. They override t
 .\New-ConfigurationWorkbooks.ps1 -ConfigFile C:\Lists\CAD.psd1 -ConnectionFile ..\RSA.Scripts\DataTransformation\scripts\InnovatorConnection.psd1
 ```
 
-Each workbook is `<ItemTypeName> Configuration Workbook.xlsx` in its `OutputDirectory`. If the connection
+Each workbook is `<ItemTypeName> Configuration Workbook.xlsx` in its `OutputDirectory`. A relative
+`OutputDirectory` is relative to the folder of the list file, not to the current folder. For example, in
+`data/Workbooks.psd1`, `..\Workbooks\Part` gives `Workbooks\Part` in the project folder. If the connection
 file has no password, the script asks for it one time. The script sends the password to the program on
 standard input, so it is not on the command line. When one ItemType fails, the script continues with the
 next one. At the end, it shows the result of each ItemType. The exit code is 0 when all workbooks were
