@@ -67,6 +67,31 @@ Git ignores `data/SensitivityLabel.psd1`. Use only a label that does not encrypt
 Git ignores `run.bat`, so your settings and credentials stay out of the repository.
 You can also set the `INNOVATOR_*` variables in the environment. They override the values in the file.
 
+### Many workbooks
+
+`New-ConfigurationWorkbooks.ps1` writes the workbooks of a list of ItemTypes in one run.
+
+1. Copy `data/InnovatorConnection.example.psd1` to `data/InnovatorConnection.psd1`, and set the login details.
+   The file has the format of `InnovatorConnection.psd1` in RSA.Scripts. To use that file, give `-ConnectionFile`.
+2. Copy `data/Workbooks.example.psd1` to `data/Workbooks.psd1`. List an `ItemTypeName` and an `OutputDirectory` for each workbook.
+3. Run the script:
+
+```powershell
+.\New-ConfigurationWorkbooks.ps1
+```
+
+```powershell
+.\New-ConfigurationWorkbooks.ps1 -ConfigFile C:\Lists\CAD.psd1 -ConnectionFile ..\RSA.Scripts\DataTransformation\scripts\InnovatorConnection.psd1
+```
+
+Each workbook is `<ItemTypeName> Configuration Workbook.xlsx` in its `OutputDirectory`. If the connection
+file has no password, the script asks for it one time. The script sends the password to the program on
+standard input, so it is not on the command line. When one ItemType fails, the script continues with the
+next one. At the end, it shows the result of each ItemType. The exit code is 0 when all workbooks were
+written, 1 when one or more failed, and 2 when a settings file is missing or not valid.
+
+Git ignores `data/InnovatorConnection.psd1` and `data/Workbooks.psd1`.
+
 ## The workbook
 
 | Sheet | Contents |
@@ -93,6 +118,8 @@ For screenshots of the 12 sheets for the `Part` ItemType, see [docs/screenshots]
 
 | Path | Contents |
 |---|---|
+| `New-ConfigurationWorkbooks.ps1` | Runs the program for each ItemType in `data/Workbooks.psd1`. |
+| `data/*.example.psd1` | Examples of the local settings files: the sensitivity label, the login details and the workbook list. |
 | `Program.cs` | The entry point: it reads the options, logs in, finds the ItemType and builds the workbook. |
 | `Options.cs` | The command-line options and the help text. |
 | `SqlRunner.cs` | Runs a query from `Sql/` through ApplySQL and reads the rows. |

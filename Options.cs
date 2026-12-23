@@ -131,9 +131,17 @@ internal sealed class Options
             return;
         }
 
-        Console.Error.Write($"Password for {User}: ");
-        Password = Console.IsInputRedirected ? Console.ReadLine() ?? "" : ReadMasked();
-        Console.Error.WriteLine();
+        // A script that redirects the input sends the password there, so it needs no prompt.
+        if (Console.IsInputRedirected)
+        {
+            Password = Console.ReadLine() ?? "";
+        }
+        else
+        {
+            Console.Error.Write($"Password for {User}: ");
+            Password = ReadMasked();
+            Console.Error.WriteLine();
+        }
 
         if (Password.Length == 0)
         {

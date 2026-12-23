@@ -19,6 +19,10 @@ run.bat
 # The sensitivity label of your organization. See data/SensitivityLabel.example.psd1.
 data/SensitivityLabel.psd1
 
+# The login details and the workbook list of New-ConfigurationWorkbooks.ps1. See data/*.example.psd1.
+data/InnovatorConnection.psd1
+data/Workbooks.psd1
+
 # Workbooks that the program writes, and Excel lock files
 * Configuration Workbook.xlsx
 ~$*
