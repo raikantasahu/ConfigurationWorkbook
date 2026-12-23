@@ -16,6 +16,9 @@ obj/
 # Local copy of run-template.bat, with the connection settings and credentials
 run.bat
 
+# The sensitivity label of your organization. See data/SensitivityLabel.example.psd1.
+data/SensitivityLabel.psd1
+
 # Workbooks that the program writes, and Excel lock files
 * Configuration Workbook.xlsx
 ~$*

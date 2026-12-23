@@ -22,4 +22,9 @@
     <EmbeddedResource Include="Sql\*.sql" LogicalName="Sql.%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The sensitivity label, if there is one. The program reads it from "data" next to itself. -->
+    <None Update="data\SensitivityLabel.psd1" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

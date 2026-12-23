@@ -32,6 +32,17 @@ internal static class Program
             return ExitUsage;
         }
 
+        SensitivityLabel? label;
+        try
+        {
+            label = SensitivityLabel.Load(SensitivityLabel.DefaultPath);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine($"error: {ex.Message}");
+            return ExitUsage;
+        }
+
         HttpServerConnection connection;
         Innovator innovator;
         try
@@ -67,8 +78,10 @@ internal static class Program
 
             var output = Path.GetFullPath(options.Output);
             Console.WriteLine($"Writing the sheets for ItemType '{options.ItemType}' ({itemTypeId}):");
-            new WorkbookBuilder(new SqlRunner(innovator), itemTypeId).Build(output);
-            Console.WriteLine($"Wrote {output}");
+            new WorkbookBuilder(new SqlRunner(innovator), itemTypeId, label).Build(output);
+            Console.WriteLine(label is null
+                ? $"Wrote {output} (no sensitivity label: {SensitivityLabel.DefaultPath} not found)"
+                : $"Wrote {output} with sensitivity label {label.LabelId}");
             return ExitSuccess;
         }
         catch (Exception ex)

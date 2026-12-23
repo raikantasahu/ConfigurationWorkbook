@@ -40,7 +40,8 @@ internal sealed class Options
         Exit codes:
           0  the workbook was written
           1  a query failed, or the workbook could not be written
-          2  bad usage, could not connect / log in, or the ItemType does not exist
+          2  bad usage, a bad data\SensitivityLabel.psd1, could not connect / log in,
+             or the ItemType does not exist
         """;
 
     public static Options Parse(string[] args)

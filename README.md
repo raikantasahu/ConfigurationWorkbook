@@ -38,7 +38,22 @@ dotnet run --project ConfigWorkbook.csproj -- --url http://<server>/<web-alias> 
 |---|---|
 | 0 | The program wrote the workbook. |
 | 1 | A query failed, or the program could not write the workbook. |
-| 2 | Bad usage, the login failed, or the ItemType does not exist. |
+| 2 | Bad usage, the sensitivity label file is not valid, the login failed, or the ItemType does not exist. |
+
+### Sensitivity label
+
+The program can put a Microsoft Purview sensitivity label in the workbook, so Office does not ask
+for a label before editing.
+
+1. Copy `data/SensitivityLabel.example.psd1` to `data/SensitivityLabel.psd1`.
+2. In `data/SensitivityLabel.psd1`, set `LabelId` and `SiteId`. The example file tells where to get them.
+3. Build the program. The build copies the file to the `data` folder next to the program.
+
+If `data/SensitivityLabel.psd1` is not next to the program, the workbook gets no label.
+Git ignores `data/SensitivityLabel.psd1`. Use only a label that does not encrypt the file.
+
+> **Note:** If you delete `data/SensitivityLabel.psd1`, also delete the copy in `bin/.../data`.
+> The build does not remove it.
 
 ### run.bat
 
@@ -82,7 +97,8 @@ For screenshots of the 12 sheets for the `Part` ItemType, see [docs/screenshots]
 | `Options.cs` | The command-line options and the help text. |
 | `SqlRunner.cs` | Runs a query from `Sql/` through ApplySQL and reads the rows. |
 | `SheetWriter.cs` | Writes titles and tables to a worksheet. |
-| `WorkbookBuilder.cs` | Writes each sheet that `SheetFactory` makes, then saves the workbook. |
+| `WorkbookBuilder.cs` | Writes each sheet that `SheetFactory` makes, saves the workbook, and adds the sensitivity label. |
+| `SensitivityLabel.cs` | Reads the sensitivity label from `data/SensitivityLabel.psd1`. |
 | `Sheets/Sheet.cs` | The `Sheet` base class and the `Column` record. |
 | `Sheets/SheetFactory.cs` | Makes the sheets in workbook order. |
 | `Sheets/*Sheet.cs` | One class for each sheet, with its columns and its code. |
